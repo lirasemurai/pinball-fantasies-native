@@ -259,7 +259,7 @@ final class ControlMenu extends FrameLayout {
             String[] cards=state.actions();
             for(int i=0;i<cards.length;i++) {
                 String label=cards[i];
-                VgaButton b=new VgaButton(getContext(),label,VgaButton.PANEL); b.hint=state.game.cardHint(i);
+                VgaButton b=new VgaButton(getContext(),label,VgaButton.PANEL); b.hint=state.game.cardHint(state.table,i);
                 b.setOnClickListener(v->action(label)); selector.addView(b);
             }
         } else if(state.mode==SemanticUi.ATTRACT) {

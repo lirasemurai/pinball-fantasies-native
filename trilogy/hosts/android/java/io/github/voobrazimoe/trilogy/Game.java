@@ -17,8 +17,12 @@ abstract class Game {
     abstract String[] cards(int table);
     /** DOS make code of card number index. */
     int cardCode(int index) { return 59+index; }
+    /** The same for a game whose editions have different numbers of cards. */
+    int cardCode(int table,int index) { return cardCode(index); }
     /** The key shown on card number index. */
     String cardHint(int index) { return "F"+(index+1); }
+    /** The same for a game whose editions have different numbers of cards. */
+    String cardHint(int table,int index) { return cardHint(index); }
     /** What the first screen says about the files to choose. */
     abstract String importHelp();
     /** Label of the first screen's second button, or null for none. */

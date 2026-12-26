@@ -40,7 +40,7 @@ final class SemanticUi {
     }
     int code(String action) {
         String[] cards=game.cards(table);
-        for(int i=0;i<cards.length;i++) if(cards[i].equals(action)) return game.cardCode(i);
+        for(int i=0;i<cards.length;i++) if(cards[i].equals(action)) return game.cardCode(table,i);
         switch(action) {
             case "Tap to continue": return 57;
             case "Play": return 58+players;
