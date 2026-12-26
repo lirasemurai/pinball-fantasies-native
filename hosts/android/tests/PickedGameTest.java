@@ -82,6 +82,16 @@ public final class PickedGameTest {
             fresh(); put("ILLUSION.EXE"); put("MUSIC/Track02.ogg"); put("other/b.bin");
             check(run(new Folder(),"ILLUSION.EXE")!=null);
             check(attempts.equals(List.of(List.of("ILLUSION.EXE","MUSIC/Track02.ogg"))));
+
+            // Images of floppy disks, only for a game that has them; and what belongs to a CD image.
+            fresh(); put("disks/Game1.ADF"); put("disks/game2.ipf"); put("disks/readme.txt");
+            try { run(new Folder(),"Game1.ADF"); check(false); } catch (IOException none) { check(attempts.isEmpty()); }
+            names=new PickedGame.Names(List.of("illusion.exe"),List.of("music"),"illusion",List.of(".adf",".ipf",".cue",".mnu"));
+            check(run(new Folder(),"Game1.ADF")!=null);
+            check(attempts.equals(List.of(List.of("Game1.ADF","game2.ipf"))));
+            fresh(); put("game.cue"); put("game (Track 1).bin"); put("cover.jpg");
+            check(run(new Folder(),"game.cue")!=null);
+            check(attempts.equals(List.of(List.of("game (Track 1).bin","game.cue"))));
             System.out.println("PASS: picked folders, installers and files");
         } finally { PickedGame.remove(root.toFile()); }
     }

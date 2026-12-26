@@ -29,8 +29,11 @@ final class PickedGame {
         final List<String> folders;
         /** A word in the name of the game's own installer. */
         final String installer;
-        Names(List<String> programs,List<String> folders,String installer) {
-            this.programs=programs; this.folders=folders; this.installer=installer;
+        /** Endings of further files that hold the game, as CD images do, or belong to them. */
+        final List<String> endings;
+        Names(List<String> programs,List<String> folders,String installer) { this(programs,folders,installer,List.of()); }
+        Names(List<String> programs,List<String> folders,String installer,List<String> endings) {
+            this.programs=programs; this.folders=folders; this.installer=installer; this.endings=endings;
         }
     }
     private static final int DEPTH=3;
@@ -50,6 +53,11 @@ final class PickedGame {
         boolean image() { return !folder && (lower.endsWith(".gog") || lower.endsWith(".iso") || lower.endsWith(".bin") || lower.endsWith(".img")); }
         boolean program() { return !folder && lower.endsWith(".exe"); }
     }
+    private boolean holds(Item item) {
+        if (item.image()) return true;
+        if (!item.folder) for (String ending:names.endings) if (item.lower.endsWith(ending)) return true;
+        return false;
+    }
     File folder(String id) throws IOException {
         IOException[] reason={null};
         File found=find(id,DEPTH,reason);
@@ -61,10 +69,10 @@ final class PickedGame {
         boolean dos=false, installed=false;
         for (Item item:items) {
             if (!item.folder && names.programs.contains(item.lower)) dos=true;
-            if (item.image() || (item.folder && item.lower.equals(names.folders.get(0)))) installed=true;
+            if (holds(item) || (item.folder && item.lower.equals(names.folders.get(0)))) installed=true;
         }
         if (dos) for (Item item:items) { if (!item.folder || names.folders.contains(item.lower)) wanted.add(item); }
-        else if (installed) for (Item item:items) if (item.image() || (item.folder && names.folders.contains(item.lower))) wanted.add(item);
+        else if (installed) for (Item item:items) if (holds(item) || (item.folder && names.folders.contains(item.lower))) wanted.add(item);
         if (!wanted.isEmpty()) {
             File found=attempt(wanted,reason);
             if (found!=null) return found;
