@@ -162,7 +162,9 @@ func flipperVelocity(f Flipper, x, y int16) (int16, int16) {
 func (g *Game) respond(c contact) error {
 	b := &g.Ball
 	m := g.Table.Materials[c.material]
-	x, y := clamp(b.VX+c.xadd), clamp(b.VY+c.yadd)
+	// SCREENHAST: the wall's own speed while the table is being nudged. It is
+	// added here and taken out again below, so a nudge throws the ball.
+	x, y := clamp(b.VX+c.xadd), clamp(b.VY+c.yadd+g.ScreenSpeed)
 	inv := (2048 - c.angle) & 2047
 	s, co := g.Table.Sin[inv], g.Table.Sin[int(inv)+512]
 	// The original two signed products are combined as wrapped 32-bit values,
@@ -239,7 +241,7 @@ func (g *Game) respond(c contact) error {
 	}
 	s, co = g.Table.Sin[c.angle], g.Table.Sin[int(c.angle)+512]
 	b.VX = clamp(int16((uint32(int32(n)*int32(co)-int32(t)*int32(s))<<1)>>16) - c.xadd)
-	b.VY = clamp(int16((uint32(int32(n)*int32(s)+int32(t)*int32(co))<<1)>>16) - c.yadd)
+	b.VY = clamp(int16((uint32(int32(n)*int32(s)+int32(t)*int32(co))<<1)>>16) - c.yadd - g.ScreenSpeed)
 	if c.count >= 6 {
 		b.X += int32(highProduct(-1024, co))
 		b.Y += int32(highProduct(-1024, s))
