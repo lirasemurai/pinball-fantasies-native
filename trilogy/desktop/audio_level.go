@@ -8,15 +8,17 @@ import (
 )
 
 const (
-	audioPreroll    = 2048       // frames queued before the device starts, 43 ms
-	audioMargin     = rate / 100 // least audio left when the next batch arrives
-	audioMarginMax  = rate * 3 / 100
 	audioMarginStep = rate / 200
 	audioSlack      = rate / 200 // no correction this close to the margin
-	audioBacklog    = 4096       // above this, 85 ms, the excess is cut at once
 	audioWindow     = 128        // batches between two decisions, about two seconds
+	audioPatience   = 10         // windows that a small excess has to last
+	audioExcess     = rate / 50  // more than this over the margin does not wait
 	audioFade       = 128        // crossfade of a cut
 )
+
+// Each platform has its own audioPreroll (frames queued before the device
+// starts), audioMargin (least audio left when the next batch arrives), its
+// limit audioMarginMax, and audioBacklog, above which the excess is cut at once.
 
 // audioLevel keeps the output queue short. The game makes sound on its own
 // clock and the device plays it on another, and after a stall the game sends
@@ -31,6 +33,8 @@ type audioLevel struct {
 	margin int // grows after short gaps; 0 is audioMargin
 	least  int // over the current window
 	count  int
+	lowest int // over the windows since the last correction
+	calm   int // how many those are
 	owed   int // frames still to remove, or to add when negative
 	last   time.Time
 }
@@ -53,12 +57,12 @@ func (l *audioLevel) fit(pcm []byte, queued int, now time.Time) []byte {
 		if !first && gap < 40*time.Millisecond {
 			l.margin = min(l.margin+audioMarginStep, audioMarginMax)
 		}
-		l.count, l.owed = 0, 0
+		l.count, l.calm, l.owed = 0, 0, 0
 		return pcm
 	}
 	frames := len(pcm) / bytesPerFrame
 	if excess := queued - audioBacklog; excess > 0 {
-		l.count, l.owed = 0, 0
+		l.count, l.calm, l.owed = 0, 0, 0
 		return cutPCM(pcm, min(excess, frames-audioFade))
 	}
 	if l.count == 0 || queued < l.least {
@@ -66,8 +70,26 @@ func (l *audioLevel) fit(pcm []byte, queued int, now time.Time) []byte {
 	}
 	if l.count++; l.count == audioWindow {
 		l.count, l.owed = 0, 0
-		if d := l.least - l.margin; d > audioSlack || d < -audioSlack {
+		if l.calm == 0 || l.least < l.lowest {
+			l.lowest = l.least
+		}
+		l.calm++
+		// The game's clock and the display's drift past each other, and every
+		// few seconds a batch comes a refresh later. So a small excess has to
+		// last before it is taken away; a shortage is made up for at once.
+		switch d := l.least - l.margin; {
+		case d < -audioSlack:
 			l.owed = d
+		case d > audioExcess+audioSlack:
+			l.owed = d - audioExcess
+		case l.calm >= audioPatience:
+			if d = l.lowest - l.margin; d > audioSlack {
+				l.owed = d
+			}
+			l.calm = 0
+		}
+		if l.owed != 0 {
+			l.calm = 0
 		}
 	}
 	if l.owed == 0 {

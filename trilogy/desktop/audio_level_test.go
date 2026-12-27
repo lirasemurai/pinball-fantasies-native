@@ -80,7 +80,7 @@ func TestAudioLevelHoldsLatency(t *testing.T) {
 			before, beforeGaps := play(false, 1800, c.refresh, c.speed, period, 20, c.stall)
 			after, gaps := play(true, 1800, c.refresh, c.speed, period, 20, c.stall)
 			t.Logf("%-20s period %d: %5.1f ms, %d gaps; uncorrected %5.1f ms, %d gaps", c.name, period, after, gaps, before, beforeGaps)
-			if after > 48 || gaps > 3 {
+			if after > 38+audioMargin*1000/rate || gaps > 3 {
 				t.Errorf("%s: %.1f ms queued, %d gaps", c.name, after, gaps)
 			}
 		}

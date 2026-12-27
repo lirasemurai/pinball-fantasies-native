@@ -20,6 +20,14 @@ import (
 	"unsafe"
 )
 
+// For audioLevel.
+const (
+	audioPreroll   = 2048 // 43 ms
+	audioMargin    = rate / 100
+	audioMarginMax = rate * 3 / 100
+	audioBacklog   = 4096 // 85 ms
+)
+
 type AudioDevice struct {
 	id                      C.SDL_AudioDeviceID
 	Dropped                 uint64

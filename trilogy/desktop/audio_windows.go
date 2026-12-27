@@ -28,6 +28,16 @@ const (
 	waveBlocks = 128        // bound of outstanding headers
 )
 
+// For audioLevel. waveOut takes blocks well before it plays them, and can
+// run short while some are still queued. A player heard no clicks until the
+// level had come down from the pre-roll to about 10 ms, so keep more.
+const (
+	audioPreroll   = rate * 6 / 100
+	audioMargin    = rate * 3 / 100
+	audioMarginMax = rate * 6 / 100
+	audioBacklog   = rate * 13 / 100
+)
+
 type waveFormat struct {
 	Tag, Channels      uint16
 	Rate, Average      uint32
