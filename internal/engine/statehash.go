@@ -29,6 +29,7 @@ func stateHash(v any) []byte {
 // unpacked to a new one at each start.
 var notGame = map[string]bool{
 	"AudioPCM":                     true, // each tick's sound
+	"modplayer.Player.out":         true, // the end of the last tick's sound
 	"physics.Game.indices":         true, // playfield pixels, flippers drawn lazily
 	"physics.Game.graphicsFrame":   true, // the flipper frames drawn into indices
 	"frontend.Model.Store":         true,

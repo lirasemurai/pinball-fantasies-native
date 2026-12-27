@@ -28,6 +28,7 @@ func TestSilentRenderKeepsPlayerState(t *testing.T) {
 		if len(out) != n*BytesPerFrame {
 			t.Fatal("silent length", len(out))
 		}
+		loud.out = output{} // only what is heard has it
 		if !reflect.DeepEqual(loud, quiet) {
 			t.Fatalf("step %d: silent player diverged\\nloud  %+v\\nquiet %+v", step, loud.Voices, quiet.Voices)
 		}

@@ -37,6 +37,10 @@ type Player struct {
 	started       bool
 	Frames        uint64
 	Jumps         uint64
+
+	// out is what was mixed last. It is not the player's state: a silent
+	// player does not have it, nor a restored session.
+	out output
 }
 
 func New(m *Module) *Player { p := &Player{Module: m}; p.Force(0); return p }
@@ -243,52 +247,9 @@ func (p *Player) Render(frames int) []byte {
 		}
 		sums := [Channels]int{}
 		for i := range p.Voices {
-			v := &p.Voices[i]
-			if v.sample <= 0 || v.step == 0 {
-				continue
-			}
-			s := &p.Module.Samples[v.sample-1]
-			index := int(v.phase >> 32)
-			end := len(s.PCM)
-			if s.LoopLength > 2 {
-				end = s.LoopStart + s.LoopLength
-			}
-			if index >= end {
-				if s.LoopLength > 2 {
-					index = s.LoopStart + (index-s.LoopStart)%s.LoopLength
-					v.phase = uint64(index)<<32 | v.phase&0xffffffff
-				} else {
-					v.step = 0
-					continue
-				}
-			}
-			if index < len(s.PCM) {
-				// Linear interpolation, as in the DOS drivers' top quality setting:
-				// SBLASTER/SBPRO/SB20/SM2.SDR mix with two-point interpolation there,
-				// and the GUS interpolates in hardware. SB16/PAS16.SDR stay nearest.
-				next := index + 1
-				if next >= end && s.LoopLength > 2 {
-					next = s.LoopStart
-				}
-				adjacent := 0
-				if next < len(s.PCM) {
-					adjacent = int(s.PCM[next])
-				}
-				base := int(s.PCM[index])
-				channel := 0
-				if i == 1 || i == 2 {
-					channel = 1
-				}
-				value := base*v.volume + int((int64(adjacent-base)*int64(v.phase&0xffffffff)*int64(v.volume))>>32)
-				if p.MusicOff && !v.runtime {
-					value = 0
-				}
-				sums[channel] += value
-				if v.centered {
-					sums[1-channel] += value
-				}
-			}
-			v.phase += v.step
+			left, right := p.tone(i)
+			sums[0] += left
+			sums[1] += right
 		}
 		for channel, sum := range sums {
 			sum = max(-32768, min(32767, sum))

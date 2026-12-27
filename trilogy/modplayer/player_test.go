@@ -117,7 +117,7 @@ func TestSampleLoopAndEnd(t *testing.T) {
 		p.Render(1)
 		p.Voices[0] = voice{sample: 1, volume: 64, step: 1 << 32}
 		pcm := p.Render(10)
-		for i := 0; i < 10; i++ {
+		for i := 0; i < 10 && (loop || i < 4); i++ { // the end fades out
 			want := 0
 			if i < 4 {
 				want = i + 1
@@ -128,6 +128,9 @@ func TestSampleLoopAndEnd(t *testing.T) {
 			if int(got) != want*64 {
 				t.Fatalf("loop=%v frame%d got%d want%d", loop, i, got, want*64)
 			}
+		}
+		if p.Render(fade); !loop && !silent(p.Render(100)) {
+			t.Fatal("sound after the sample's end")
 		}
 	}
 }
@@ -156,6 +159,7 @@ func TestRuntimeEffectsAreCentered(t *testing.T) {
 	m.Patterns[0][1][3] = Note{Sample: 1, Period: 428}
 	p.Row = 1
 	p.row()
+	p.Render(fade) // the effect fades out
 	pcm = p.Render(1)
 	if p.Voices[3].centered || binary.LittleEndian.Uint16(pcm) == 0 || binary.LittleEndian.Uint16(pcm[2:]) != 0 {
 		t.Fatal("tracker did not restore voice3 left routing")
@@ -196,6 +200,7 @@ func TestMusicOffKeepsEffects(t *testing.T) {
 		t.Fatal("the test music is silent")
 	}
 	p.MusicOff = true
+	p.Render(fade)
 	if pcm := p.Render(2000); !silent(pcm) {
 		t.Fatal("music plays with MusicOff")
 	}

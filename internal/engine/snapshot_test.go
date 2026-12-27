@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/voobrazimoe/pinball-fantasies-native/trilogy/hostabi"
+	"github.com/voobrazimoe/pinball-fantasies-native/trilogy/modplayer"
 
 	"pinballfantasies/internal/demodata"
 	"pinballfantasies/internal/frontend"
@@ -146,7 +147,16 @@ func testSnapshotRestore(t *testing.T, data string, table, players frontend.Key,
 			}
 		}
 	}
-	if !bytes.Equal(pa.Bytes(), pb.Bytes()) {
+	// The restored engine fades in where the other goes on in the middle of a
+	// wave (modplayer.Smooth); after 10 ms both sound the same.
+	x, y := pa.Bytes(), pb.Bytes()
+	if len(x) != len(y) {
+		t.Fatal("another length of sound after restore")
+	}
+	for len(x) > 0 && x[0] == y[0] {
+		x, y = x[1:], y[1:]
+	}
+	if n := min(len(x), modplayer.Rate/100*modplayer.BytesPerFrame); !bytes.Equal(x[n:], y[n:]) {
 		t.Fatal("sound differs after restore")
 	}
 	if !bytes.Equal(stateHash(a.runner.Runtime.Model), stateHash(b.runner.Runtime.Model)) {
