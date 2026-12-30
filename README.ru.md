@@ -15,21 +15,21 @@
 
 ## Быстрый старт
 
-Скачайте актуальный [релиз v0.2.1](https://github.com/voobrazimoe/pinball-fantasies-native/releases/tag/v0.2.1) для своей платформы:
+Скачайте актуальный [релиз v0.2.2](https://github.com/voobrazimoe/pinball-fantasies-native/releases/tag/v0.2.2) для своей платформы:
 
-- [Windows x86_64: PinballFantasies-Windows-x64.zip](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/PinballFantasies-Windows-x64.zip) (или отдельный [pinballfantasies.exe](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/pinballfantasies.exe))
-- [Linux x86_64: PinballFantasies-x86_64.AppImage](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/PinballFantasies-x86_64.AppImage)
-- [macOS Apple Silicon ARM64: PinballFantasies-macOS-arm64.zip](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/PinballFantasies-macOS-arm64.zip)
-- [macOS Intel x86_64: PinballFantasies-macOS-x64.zip](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/PinballFantasies-macOS-x64.zip)
-- [Android ARM64 + x86_64: PinballFantasies-android.apk](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/PinballFantasies-android.apk)
-- [Контрольные суммы SHA256](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.1/SHA256SUMS.txt)
+- [Windows x86_64: PinballFantasies-Windows-x64.zip](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/PinballFantasies-Windows-x64.zip) (или отдельный [pinballfantasies.exe](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/pinballfantasies.exe))
+- [Linux x86_64: PinballFantasies-x86_64.AppImage](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/PinballFantasies-x86_64.AppImage)
+- [macOS Apple Silicon ARM64: PinballFantasies-macOS-arm64.zip](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/PinballFantasies-macOS-arm64.zip)
+- [macOS Intel x86_64: PinballFantasies-macOS-x64.zip](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/PinballFantasies-macOS-x64.zip)
+- [Android ARM64 + x86_64: PinballFantasies-android.apk](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/PinballFantasies-android.apk)
+- [Контрольные суммы SHA256](https://github.com/voobrazimoe/pinball-fantasies-native/releases/download/v0.2.2/SHA256SUMS.txt)
 
 > **Шар кажется тяжёлым?** В DOS-оригинале он такой же: там по умолчанию угол стола `HIGH`. Как и в оригинале, можно выбрать `ANGLE: LOW` в настройках F5 (или на странице игры в лаунчере), и шар станет легче.
 
-## Что нового в v0.2.1
+## Что нового в v0.2.2
 
-- **Толчок работает как в DOS.** Толчок (`Space`) теперь подбрасывает шар, а не только сдвигает стол, и шар снова можно перекинуть с флиппера на флиппер.
-- **Поворот экрана.** `ROTATE` в настройках F5 поворачивает картинку на 90 градусов в любую сторону для монитора, поставленного на бок. Работает на Windows, Linux и macOS.
+- **Подсказки геймпада по умолчанию выключены.** Плашка с кнопками геймпада больше не закрывает стол. Включить её можно строкой `PAD HINTS` в настройках F5.
+- **Чистый звук.** Музыка и эффекты больше не щёлкают, а под Windows запас звука стал больше.
 
 ## Возможности
 
@@ -40,7 +40,7 @@
 - Профили CRT (`LOTTES`, `HYLLIAN`, `PI`), запоминаемый полноэкранный режим, вид всего стола.
 - До 8 игроков, как в оригинале.
 
-Подробнее в [описании релиза v0.2.1](https://github.com/voobrazimoe/pinball-fantasies-native/releases/tag/v0.2.1) и [инструкции по геймпадам и Steam Deck](docs/gamepads-steam-deck.md).
+Подробнее в [описании релиза v0.2.2](https://github.com/voobrazimoe/pinball-fantasies-native/releases/tag/v0.2.2) и [инструкции по геймпадам и Steam Deck](docs/gamepads-steam-deck.md).
 
 Пока полная игра не установлена, при запуске любая сборка предлагает выбор: **импортировать полную игру** из папки с оригинальной DOS-версией, из установленной GOG-версии или прямо из установщика GOG либо **запустить встроенную 10-минутную демоверсию**. Импортированные файлы проверяются и копируются в собственное хранилище приложения; после импорта полной игры выбор больше не появляется.
 
@@ -59,7 +59,7 @@ chmod +x PinballFantasies-x86_64.AppImage
 
 ## Быстрый старт на Android
 
-Скачайте публичный `PinballFantasies-android.apk` из релиза v0.2.1 по ссылке выше:
+Скачайте публичный `PinballFantasies-android.apk` из релиза v0.2.2 по ссылке выше:
 
 1. Установите APK и откройте Pinball Fantasies (Android 8.1 или новее).
 2. Нажмите **Import game folder** и выберите папку с поддерживаемыми оригинальными DOS-файлами из списка ниже, с установленной GOG-версией или с установщиком GOG либо нажмите **Play 10-minute demo**.
@@ -173,6 +173,8 @@ Lottes Fast использует косинусный профиль луча и
 `SCROLLING: OFF` — нативное расширение. Оно показывает целиком игровое поле 320×576 вместе с матрицей 320×33, итоговый логический кадр — 320×609. Физика и правила остаются теми же, что и в режимах с прокруткой. У стола туда и обратно переключает `V`.
 
 `MATRIX` ставит табло над столом или под ним, и у каждого вида своё положение. По умолчанию табло под столом при скролле, как в DOS, и над столом, когда стол виден целиком.
+
+`PAD HINTS` показывает плашку с кнопками подключённого геймпада. По умолчанию выключено.
 
 `ROTATE` поворачивает картинку на 90 градусов для монитора, поставленного на бок, если рабочий стол остаётся широким. Работает на Windows, Linux и macOS. При повороте стол показывается целиком, а при выключении возвращается прежний вид. Если система сама показывает рабочий стол вертикально, оставьте `OFF`.
 
