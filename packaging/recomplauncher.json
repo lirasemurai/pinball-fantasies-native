@@ -56,6 +56,7 @@
         "resolution": "normal",
         "crt": "off",
         "rotate": "off",
+        "gamepad-hints": "off",
         "matrix": "bottom",
         "matrix-table": "top",
         "fullscreen": "off"
@@ -286,6 +287,29 @@
       ],
       "defaults": {
         "rotate": "off"
+      }
+    },
+    {
+      "id": "gamepad-hints",
+      "label": "Gamepad hints",
+      "help": "The panel over the picture that shows what the gamepad's buttons do.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "gamepad-hints": "on"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "gamepad-hints": "off"
+          }
+        }
+      ],
+      "defaults": {
+        "gamepad-hints": "off"
       }
     },
     {

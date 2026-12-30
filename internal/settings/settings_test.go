@@ -234,6 +234,26 @@ func TestMatrixPlace(t *testing.T) {
 	}
 }
 
+func TestPadHintsAreKept(t *testing.T) {
+	c := Defaults()
+	if c.PadHints != 0 {
+		t.Fatal("the hints are on by default")
+	}
+	c.Cycle(8)
+	for _, c := range []Config{c, {CRT: CRTPiLite, MatrixTop: 1, WholeBottom: 1, Turn: 2, PadHints: 1}} {
+		if got, e := Decode(c.Bytes()); e != nil || got != c || c.PadHints != 1 {
+			t.Fatal(got, e)
+		}
+		if got := Defaults().ApplyText(c.Text()); got != c {
+			t.Fatal("settings.ini", got)
+		}
+	}
+	c.Cycle(8)
+	if c != Defaults() {
+		t.Fatal("PAD HINTS does not switch back", c)
+	}
+}
+
 func TestTurnIsKept(t *testing.T) {
 	c := Defaults()
 	for c.Turn = 1; c.Turn < 3; c.Turn++ {

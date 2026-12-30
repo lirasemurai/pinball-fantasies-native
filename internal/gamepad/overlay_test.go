@@ -10,8 +10,8 @@ import (
 )
 
 func TestContextualHints(t *testing.T) {
-	if Hints(frontend.Playing, false, true, false) != nil || Hints(frontend.Initials, true, true, false) != nil {
-		t.Fatal("hints during play or initials")
+	if Hints(frontend.Playing, false, true, false) != nil || Hints(frontend.Initials, true, true, false) != nil || Hints(frontend.Options, false, false, false) != nil {
+		t.Fatal("hints during play, initials or options")
 	}
 	full := Hints(frontend.Selector, false, false, false)
 	demo := Hints(frontend.Selector, false, false, true)
@@ -89,7 +89,7 @@ func TestSelectorHintsKeepFrameAndScanlineAspect(t *testing.T) {
 			src.SetRGBA(x, y, color.RGBA{uint8(x), uint8(y), 99, 255})
 		}
 	}
-	dst := Overlay(nil, src, p, Hints(frontend.Options, false, false, false))
+	dst := Overlay(nil, src, p, Hints(frontend.Selector, false, false, false))
 	if dst.Rect != src.Rect {
 		t.Fatal("hints resized the frame", dst.Rect)
 	}

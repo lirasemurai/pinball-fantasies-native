@@ -12,6 +12,9 @@ const matrixField = 6
 // turnField is ROTATE.
 const turnField = 7
 
+// padHintsField is PAD HINTS, the panel with the gamepad's buttons.
+const padHintsField = 8
+
 func (m *Model) openOptions() {
 	m.OptionsOrigin = m.Mode
 	m.optionEntry = m.Settings
@@ -21,10 +24,10 @@ func (m *Model) openOptions() {
 	m.OptionsLeaving = false
 }
 
-// Options rows by settings field: the DOS menu, then MATRIX, then CRT and
-// ROTATE where the host has them. SAVE AND EXIT follows them.
+// Options rows by settings field: the DOS menu, then MATRIX and PAD HINTS, then
+// CRT and ROTATE where the host has them. SAVE AND EXIT follows them.
 func (m *Model) optionFields() []int {
-	fields := []int{0, 1, 2, 3, 4, matrixField}
+	fields := []int{0, 1, 2, 3, 4, matrixField, padHintsField}
 	if m.CRTAvailable {
 		fields = append(fields, 5)
 	}
@@ -116,7 +119,7 @@ func (v *View) optionsFrame(m *Model, whole bool) *image.RGBA {
 		c.ScrollMode = settings.ScrollOff
 		values[matrixField] = c.Values()[matrixField]
 	}
-	names := [...]string{"  BALLS:        ", "  ANGLE:        ", "  SCROLLING:    ", "  MUSIC:        ", "  RESOLUTION:   ", "  CRT:          ", "  MATRIX:       ", "  ROTATE:       "}
+	names := [...]string{"  BALLS:        ", "  ANGLE:        ", "  SCROLLING:    ", "  MUSIC:        ", "  RESOLUTION:   ", "  CRT:          ", "  MATRIX:       ", "  ROTATE:       ", "  PAD HINTS:    "}
 	rows := []string{"OPTIONS MENU", ""}
 	for _, field := range m.optionFields() {
 		rows = append(rows, names[field]+values[field])

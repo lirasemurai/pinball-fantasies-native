@@ -245,7 +245,11 @@ func (e *Engine) noticeCRT(ns int64) {
 func (e *Engine) Frame() *image.RGBA {
 	m := e.runner.Runtime.Model
 	frame := e.runner.Runtime.FramePresentation(e.fullTable)
-	result := gamepad.Overlay(e.padFrame, frame, e.pad, gamepad.Hints(m.Mode, e.MouseActive(), m.PlayerSelectionOpen(), m.Demo))
+	var hints []gamepad.Hint
+	if m.Settings.PadHints != 0 {
+		hints = gamepad.Hints(m.Mode, e.MouseActive(), m.PlayerSelectionOpen(), m.Demo)
+	}
+	result := gamepad.Overlay(e.padFrame, frame, e.pad, hints)
 	if result != frame {
 		e.padFrame = result
 	}

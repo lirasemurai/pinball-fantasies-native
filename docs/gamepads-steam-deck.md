@@ -49,6 +49,10 @@ from Gaming Mode. Select Steam Input's **Gamepad** template. Keep the standard
 gamepad outputs; also assigning keyboard keys to these same controls can submit
 two actions. Use the Linux AppImage directly.
 
+With `PAD HINTS: ON` in the F5 options a panel shows the buttons of the current
+screen while a gamepad is connected, except during ball play and in the options.
+It is off by default.
+
 | Screen | Control | Action |
 | --- | --- | --- |
 | Intro | A or Start | Skip intro |

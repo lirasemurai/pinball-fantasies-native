@@ -53,6 +53,8 @@ const (
 	RT   = 22
 )
 
+// Hints lists the buttons of a screen. The options have none: the panel would
+// cover their lower rows, PAD HINTS among them.
 func Hints(mode frontend.Mode, launch, players, demo bool) []Hint {
 	switch mode {
 	case frontend.Startup:
@@ -63,8 +65,6 @@ func Hints(mode frontend.Mode, launch, players, demo bool) []Hint {
 			rows = append(rows, Hint{B, "SPEED DEVILS"}, Hint{X, "BILLION DOLLAR GAMESHOW"}, Hint{Y, "STONES 'N BONES"})
 		}
 		return append(rows, Hint{Start, "OPTIONS"}, Hint{Back, "QUIT"})
-	case frontend.Options:
-		return []Hint{{DPad, "UP / DOWN"}, {A, "CHANGE VALUE / SELECT"}, {B, "BACK"}}
 	case frontend.TableAttract:
 		return []Hint{{A, "PLAY - ONE PLAYER"}, {X, "START / ADD PLAYER"}, {Back, "EXIT TABLE"}}
 	case frontend.Playing:
