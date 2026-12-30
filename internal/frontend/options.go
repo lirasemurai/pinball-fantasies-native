@@ -39,16 +39,6 @@ func (m *Model) optionFields() []int {
 
 func (m *Model) optionSaveRow() int { return len(m.optionFields()) }
 
-// optionY is the top of a row, 18 lines below the last as in DOS. More rows
-// than eight stand closer together: in landscape the Android host puts its
-// Select and Back buttons over the lowest fifth of the picture.
-func (m *Model) optionY(row int) int {
-	if m.optionSaveRow() > 7 {
-		return 50 + row*16
-	}
-	return 50 + row*18
-}
-
 func (m *Model) optionsKey(k Key) {
 	if m.OptionTick < 45 || m.OptionsLeaving {
 		return
@@ -155,14 +145,10 @@ func (v *View) optionsFrame(m *Model, whole bool) *image.RGBA {
 				s += " "
 			}
 		}
-		y := 14
-		if i >= 2 {
-			y = m.optionY(i - 2)
-		}
-		v.optionsText(out, font, s, 164+(24-len(s))*9, y, level, font == v.Art.MonoFont)
+		v.optionsText(out, font, s, 164+(24-len(s))*9, 14+i*18, level, font == v.Art.MonoFont)
 	}
 	if m.OptionTick >= 45 && !m.OptionsLeaving {
-		v.selectorTextFont(out, v.Art.Font, ">", 175, m.optionY(m.OptionRow), 63)
+		v.selectorTextFont(out, v.Art.Font, ">", 175, 50+m.OptionRow*18, 63)
 	}
 	return out
 }

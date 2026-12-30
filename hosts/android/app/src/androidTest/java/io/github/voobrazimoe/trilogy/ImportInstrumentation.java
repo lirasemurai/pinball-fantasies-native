@@ -138,6 +138,7 @@ public final class ImportInstrumentation extends Instrumentation {
             for(int mode:new int[]{SemanticUi.ATTRACT,SemanticUi.OPTIONS,SemanticUi.PAUSED,SemanticUi.QUESTION}) {
                 menu.snapshot(mode,1,0); measure(root,shape[0],shape[1]);
                 check(!hasScroll(menu.sheet));
+                if(mode==SemanticUi.OPTIONS) for(String label:menu.state.actions()) check(findButton(menu.sheet,label)!=null);
                 check(menu.sheet.getTop()>safe.top+viewport[3]*.35f);
                 check(menu.sheet.getTop()>=safe.top && menu.sheet.getBottom()<=shape[1]-safe.bottom);
             }
