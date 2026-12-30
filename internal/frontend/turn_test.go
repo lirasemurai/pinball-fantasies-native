@@ -32,6 +32,15 @@ func TestTurnBringsTheWholeTable(t *testing.T) {
 	check(hostabi.TurnNone, settings.ScrollOff)
 }
 
+func TestOptionsLeaveRoomForAndroidButtons(t *testing.T) {
+	for _, crt := range []bool{false, true} { // Android does not turn the picture
+		m := &Model{Mode: Options, CRTAvailable: crt}
+		if y := m.optionY(m.optionSaveRow()); y > 178 {
+			t.Fatal("SAVE AND EXIT is under the buttons", crt, y)
+		}
+	}
+}
+
 func TestTurnOption(t *testing.T) {
 	m := &Model{Mode: Options, OptionTick: 60}
 	for _, crt := range []bool{false, true} {
